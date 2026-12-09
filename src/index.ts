@@ -28,13 +28,13 @@ function attachRateLimitHeaders(response: Response, rl: RateLimitInfo): Response
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
-function methodNotAllowed(requestId: string, request: Request, env: Env): Response {
+function methodNotAllowed(requestId: string, request: Request): Response {
   return errorResponse(
     ERROR_CODES.METHOD_NOT_ALLOWED,
     'Method not allowed',
     `${request.method} is not allowed on this endpoint`,
     405,
-    { requestId, request, env }
+    { requestId, request }
   );
 }
 
@@ -49,7 +49,7 @@ async function handleHttpRequest(
 
   try {
     if (request.method === 'OPTIONS') {
-      return corsPreflightResponse(request, env);
+      return corsPreflightResponse(request);
     }
 
     const url = new URL(request.url);
@@ -62,7 +62,7 @@ async function handleHttpRequest(
 
     // Webhook verification — no JWT auth required
     if (path === '/verify-webhook') {
-      if (request.method !== 'POST') return methodNotAllowed(requestId, request, env);
+      if (request.method !== 'POST') return methodNotAllowed(requestId, request);
       logger = createLogger(requestId, 'razorpay-webhook');
       const rl = await checkRateLimit('razorpay-webhook', 'verify-webhook', env);
       if (rl instanceof Response) return rl;
@@ -74,14 +74,14 @@ async function handleHttpRequest(
     // (PaymentService methods via service bindings); there are no other
     // HTTP payment routes.
     return errorResponse(ERROR_CODES.NOT_FOUND, 'Not found',
-      `Unknown endpoint: ${path}`, 404, { requestId, request, env });
+      `Unknown endpoint: ${path}`, 404, { requestId, request });
   } catch (error) {
     const duration = Date.now() - startTime;
     logger.error('Unhandled error', error instanceof Error ? error : undefined, { duration });
 
     return errorResponse(ERROR_CODES.INTERNAL_ERROR, 'Internal server error',
       error instanceof Error ? error.message : String(error),
-      500, { requestId, request, env });
+      500, { requestId, request });
   }
 }
 

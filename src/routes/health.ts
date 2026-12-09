@@ -27,10 +27,6 @@ export async function handleHealthCheck(
     timestamp: new Date().toISOString(),
     isolate_uptime_ms: Date.now() - workerStartTime,
     endpoints: [
-      'POST /create-order',
-      'POST /verify-payment',
-      'GET /payment/:id',
-      'POST /subscription/:id/cancel',
       'POST /verify-webhook',
       'GET /health',
     ],

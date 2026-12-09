@@ -1,8 +1,9 @@
 /**
  * Authentication middleware for the HTTP fetch handler.
  *
- * Used for all non-health, non-webhook endpoints reaching the fetch handler
- * (`/create-order`, `/verify-payment`, `/payment/:id`, `/subscription/:id/cancel`).
+ * Used for all non-health, non-webhook endpoints reaching the fetch handler.
+ * (The legacy authenticated HTTP payment routes were removed; only the
+ * webhook and health endpoints remain on HTTP.)
  *
  * Payment operations also go through the PaymentService WorkerEntrypoint
  * via Cloudflare Service Binding RPC — which uses the binding itself as the

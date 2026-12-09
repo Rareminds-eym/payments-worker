@@ -25,10 +25,6 @@ export const MAX_NOTE_VALUE_LENGTH = 256; // Razorpay value length limit
 // Rate Limiting (per API key)
 export const RATE_LIMIT_WINDOW_MS = 60000; // 1 minute
 export const RATE_LIMIT_MAX_REQUESTS = {
-  'create-order': 20,
-  'verify-payment': 30,
-  'get-payment': 50,
-  'cancel-subscription': 10,
   'verify-webhook': 100,
 } as const;
 

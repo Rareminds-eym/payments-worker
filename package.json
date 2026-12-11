@@ -11,7 +11,6 @@
     "secrets:list": "wrangler secret list",
     "secrets:setup": "bash scripts/setup-secrets.sh",
     "kv:create": "wrangler kv namespace create RATE_LIMIT_KV",
-    "test": "npx dotenv -e .dev.vars -- npx tsx --tsconfig tsconfig.scripts.json scripts/test-payment.ts",
     "type-check": "tsc --noEmit",
     "lint": "eslint src --ext .ts"
   },

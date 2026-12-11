@@ -8,20 +8,10 @@ export interface Env {
   RAZORPAY_KEY_SECRET: string;
   RAZORPAY_WEBHOOK_SECRET?: string;
 
-  // Service JWT secret — shared between Pages Functions and this worker.
-  // Optional for RPC-based communication (service binding is the trust boundary).
-  // Still used by the fetch handler's auth middleware for backward compatibility.
-  RAZORPAY_SERVICE_SECRET?: string;
-
   // Service bindings
   EMAIL_SERVICE?: Fetcher;
 
   ENVIRONMENT: 'local' | 'development' | 'qa' | 'staging' | 'production';
-
-  // Comma-separated list of allowed CORS origins — set in wrangler.toml [vars]
-  // Supports wildcard subdomains with *., e.g. "https://*.rareminds.in"
-  // For local dev, also add localhost origins in .dev.vars
-  ALLOWED_ORIGINS?: string;
 
   // KV namespace for distributed rate limiting (in-memory fallback if unbound)
   RATE_LIMIT_KV?: KVNamespace;

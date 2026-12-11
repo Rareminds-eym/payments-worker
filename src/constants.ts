@@ -25,10 +25,6 @@ export const MAX_NOTE_VALUE_LENGTH = 256; // Razorpay value length limit
 // Rate Limiting (per API key)
 export const RATE_LIMIT_WINDOW_MS = 60000; // 1 minute
 export const RATE_LIMIT_MAX_REQUESTS = {
-  'create-order': 20,
-  'verify-payment': 30,
-  'get-payment': 50,
-  'cancel-subscription': 10,
   'verify-webhook': 100,
 } as const;
 
@@ -36,13 +32,6 @@ export const RATE_LIMIT_MAX_REQUESTS = {
 export const RAZORPAY_API_TIMEOUT_MS = 10000; // 10 seconds
 export const DEFAULT_REQUEST_TIMEOUT_MS = 15000; // 15 seconds
 export const RESPONSE_BODY_TIMEOUT_MS = 5000; // 5 seconds for reading response body
-
-// CORS Configuration
-// Origins are configured via ALLOWED_ORIGINS in wrangler.toml [vars] (comma-separated).
-// For local dev, set ALLOWED_ORIGINS in .dev.vars to include localhost origins.
-
-// 1 hour — shorter than 24h to avoid stale CORS config being cached during incidents
-export const CORS_MAX_AGE = 3600;
 
 // Logging
 export const LOG_LEVELS = {

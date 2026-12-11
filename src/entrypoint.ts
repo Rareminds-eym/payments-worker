@@ -33,11 +33,6 @@ export interface VerifyPaymentResult {
   message: string;
 }
 
-export interface VerifyWebhookResult {
-  verified: boolean;
-  message: string;
-  payload?: unknown;
-}
 
 export interface CreateRefundParams {
   amount: number;
@@ -460,65 +455,5 @@ export class PaymentService extends WorkerEntrypoint<Env> {
     }
   }
 
-  /**
-   * Verify a Razorpay webhook signature using HMAC-SHA256.
-   * @throws Error with INVALID_INPUT prefix if params are missing
-   * @throws Error with UNAUTHORIZED prefix if signature is invalid
-   * @throws Error with INTERNAL_ERROR prefix if webhook secret is not configured
-   */
-  async verifyWebhookSignature(body: string, signature: string): Promise<VerifyWebhookResult> {
-    const requestId = this.rid();
-    const start = Date.now();
 
-    console.log(JSON.stringify({ rid: requestId, method: 'verifyWebhookSignature', bodyLength: body?.length, ms: 0 }));
-
-    if (!body || !signature) {
-      throw new Error('INVALID_INPUT: body and signature are required');
-    }
-
-    if (!this.env.RAZORPAY_WEBHOOK_SECRET) {
-      throw new Error('INTERNAL_ERROR: RAZORPAY_WEBHOOK_SECRET is not configured');
-    }
-
-    try {
-      const encoder = new TextEncoder();
-      const key = await crypto.subtle.importKey(
-        'raw',
-        encoder.encode(this.env.RAZORPAY_WEBHOOK_SECRET),
-        { name: 'HMAC', hash: 'SHA-256' },
-        false,
-        ['sign']
-      );
-
-      const signatureBuffer = await crypto.subtle.sign('HMAC', key, encoder.encode(body));
-      const generatedSignature = Array.from(new Uint8Array(signatureBuffer))
-        .map(b => b.toString(16).padStart(2, '0'))
-        .join('');
-
-      const isValid = timingSafeEqual(generatedSignature, signature);
-
-      if (!isValid) {
-        throw new Error('UNAUTHORIZED: Webhook signature verification failed');
-      }
-
-      // Parse the body as JSON for the payload field
-      let payload: unknown;
-      try {
-        payload = JSON.parse(body);
-      } catch {
-        // If body isn't valid JSON, still return verified but without parsed payload
-        payload = undefined;
-      }
-
-      console.log(JSON.stringify({ rid: requestId, method: 'verifyWebhookSignature', result: 'verified', ms: Date.now() - start }));
-      return { verified: true, message: 'Webhook signature verified', payload };
-    } catch (error) {
-      if (error instanceof Error && (error.message.startsWith('UNAUTHORIZED:') || error.message.startsWith('INVALID_INPUT:') || error.message.startsWith('INTERNAL_ERROR:'))) {
-        console.error(JSON.stringify({ rid: requestId, method: 'verifyWebhookSignature', error: error.message, ms: Date.now() - start }));
-        throw error;
-      }
-      console.error(JSON.stringify({ rid: requestId, method: 'verifyWebhookSignature', error: error instanceof Error ? error.message : String(error), ms: Date.now() - start }));
-      throw new Error(`INTERNAL_ERROR: ${error instanceof Error ? error.message : String(error)}`);
-    }
-  }
 }

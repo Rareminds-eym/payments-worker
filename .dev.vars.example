@@ -1,14 +1,8 @@
 # Local secrets for wrangler dev — copy this to .dev.vars and fill in your values.
 # .dev.vars is gitignored and never deployed.
 
-# Service JWT secret — must match the secret used by Pages Functions to sign JWTs
-RAZORPAY_SERVICE_SECRET=your_service_jwt_secret
-
 # Razorpay keys — use test keys (rzp_test_...) for local dev
 RAZORPAY_KEY_ID=rzp_test_RNNqYdwXmbBzxz
 RAZORPAY_KEY_SECRET=zUYP3rpWcSObKLIrVkPrm94p
 RAZORPAY_WEBHOOK_SECRET=your_webhook_secret_here
 
-# CORS origins — comma-separated, no spaces around commas
-# For local dev, include localhost origins here alongside your production domains
-ALLOWED_ORIGINS=https://skillpassport.rareminds.in,https://www.skillpassport.rareminds.in,https://rareminds.in,https://www.rareminds.in,https://rareminds-website.pages.dev,http://localhost:8788,http://localhost:5173,http://127.0.0.1:8788,http://127.0.0.1:5173,http://localhost:9003,http://127.0.0.1:9003
